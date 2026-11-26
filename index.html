@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#ffe3ee">
+<title>Little Comfort</title>
+<style>
+:root{--pink:#ffd1e3;--pink2:#ff9ec4;--lav:#e8dcf8;--lav2:#a98bd6;--ink:#5a4570;--soft:#8d7aa3;--card:#fffdfb;--sh:0 8px 24px rgba(169,139,214,.22)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:linear-gradient(160deg,#ffe3ee,#efe3ff 60%,#fff3e0);font-family:ui-rounded,"SF Pro Rounded","Nunito","Quicksand","Segoe UI",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;position:relative;background:linear-gradient(180deg,#ffeaf2 0%,#fff6ef 45%,#f3eaff 100%);overflow:hidden;box-shadow:0 0 40px rgba(90,69,112,.12)}
+#top{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 6px}
+.pill{background:var(--card);border-radius:20px;padding:7px 12px;font-weight:800;font-size:14px;box-shadow:var(--sh);display:flex;align-items:center;gap:8px}
+.pill:first-child{flex:1}
+.xp{flex:1;height:8px;background:var(--lav);border-radius:6px;overflow:hidden;display:block}
+.xp b{display:block;height:100%;background:linear-gradient(90deg,var(--pink2),var(--lav2));border-radius:6px;transition:width .5s}
+.gear{border:0;background:var(--card);width:40px;height:40px;border-radius:50%;font-size:18px;box-shadow:var(--sh)}
+#view{flex:1;overflow-y:auto;padding:6px 14px 18px;-webkit-overflow-scrolling:touch}
+#nav{display:flex;gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(169,139,214,.2)}
+#nav button{flex:1;border:0;background:none;border-radius:18px;padding:6px 0;font:inherit;color:var(--soft);font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.25s}
+#nav button span{font-size:22px;transition:.25s}
+#nav button.on{background:var(--lav);color:var(--ink)}
+#nav button.on span{transform:translateY(-2px) scale(1.15)}
+#app.ob #top,#app.ob #nav{display:none}
+.card{background:var(--card);border-radius:24px;padding:14px;box-shadow:var(--sh);margin-bottom:12px}
+h2,h3{margin:0 0 8px}h3{font-size:17px}
+p{margin:6px 0;line-height:1.45}
+.btn{border:0;background:linear-gradient(135deg,#ffb3d1,#ff8fbd);color:#fff;font:inherit;font-weight:800;font-size:16px;padding:13px 20px;border-radius:20px;box-shadow:0 6px 16px rgba(255,143,189,.4);transition:transform .12s}
+.btn:active{transform:scale(.94)}
+.btn.lav{background:linear-gradient(135deg,#c9b2ee,#a98bd6);box-shadow:0 6px 16px rgba(169,139,214,.4)}
+.btn.ghost{background:var(--lav);color:var(--ink);box-shadow:none}
+.btn.sm{padding:8px 14px;font-size:14px;border-radius:16px}
+.btn.full{width:100%}
+.stage{position:relative;height:290px;border-radius:30px;overflow:hidden;box-shadow:var(--sh);background:radial-gradient(ellipse 80% 22% at 50% 98%,#ffc9de 0 60%,transparent 61%),linear-gradient(#fdeaf3,#ebdffb)}
+.dec{position:absolute;line-height:1;filter:drop-shadow(0 4px 4px rgba(90,69,112,.15))}
+.pet{position:absolute;left:50%;bottom:14px;width:220px;height:220px;margin-left:-110px}
+.pet svg{width:100%;height:100%;overflow:visible}
+.acc{position:absolute;line-height:1}
+.zzz{position:absolute;right:-6px;top:0;font-size:34px;animation:zz 1.6s infinite}
+.pet.idle{animation:float 3.2s ease-in-out infinite}
+.pet.sleep{animation:breathe 2.4s ease-in-out infinite}
+.pet.bounce{animation:bounce .55s 2}
+.pet.wiggle{animation:wiggle .5s 2}
+.eyes{animation:blink 4s infinite;transform-origin:100px 92px}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes breathe{50%{transform:scale(1.03,.97)}}
+@keyframes bounce{40%{transform:translateY(-34px) scale(.97,1.04)}}
+@keyframes wiggle{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes zz{50%{transform:translateY(-12px);opacity:.5}}
+.fx{position:absolute;bottom:45%;font-size:28px;animation:up 1.4s ease-out forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-130px) scale(1.3);opacity:0}}
+.nm{text-align:center;font-size:24px;font-weight:900;margin:10px 0 8px}
+.bar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px;font-weight:800}
+.bar .l{width:112px;white-space:nowrap}
+.bar i{flex:1;height:12px;background:var(--lav);border-radius:8px;overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:8px;transition:width .6s}
+.bar em{width:30px;text-align:right;font-style:normal;color:var(--soft)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.acts button{border:0;background:var(--card);border-radius:22px;padding:10px 0;font:inherit;font-weight:800;font-size:12px;color:var(--ink);box-shadow:var(--sh);transition:transform .12s}
+.acts button:active{transform:scale(.92)}
+.acts button span{display:block;font-size:30px}
+.acts.off{opacity:.5;pointer-events:none}
+.task{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--lav)}
+.task:last-child{border:0}
+.task div{flex:1;font-size:14px;font-weight:700}
+.task small{color:var(--soft);font-weight:600}
+.task.done div{text-decoration:line-through;opacity:.6}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:var(--card);border-radius:22px;padding:12px;text-align:center;box-shadow:var(--sh)}
+.item .e{font-size:44px}
+.item b{display:block;font-size:14px;margin:4px 0 8px}
+.item .btn{width:100%;padding:8px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chip{border:2px solid var(--lav);background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:13px;padding:6px 10px;border-radius:16px}
+.chip.on{background:var(--lav);border-color:var(--lav2)}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.cbtns .btn{font-size:14px;padding:12px 8px}
+.cbtns .btn:last-child{grid-column:1/-1}
+.tips{padding-left:4px;list-style:none;margin:8px 0 0}
+.tips li{margin:7px 0;font-size:14px;line-height:1.4}
+.note{background:linear-gradient(135deg,#fff0f6,#f4ecff);border:2px dashed var(--pink2);border-radius:22px;padding:22px 16px;text-align:center;font-size:19px;font-weight:800;line-height:1.4;min-height:130px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;animation:pop .5s}
+@keyframes pop{from{transform:scale(.8) rotate(-3deg);opacity:0}}
+.old{font-size:14px;padding:9px 0;border-bottom:1px dashed var(--lav);font-weight:600}
+.ghud{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:18px;font-weight:900}
+.garea{position:relative;height:calc(100dvh - 250px);min-height:330px;border-radius:26px;overflow:hidden;background:linear-gradient(#fff0f6,#e9e0fb);box-shadow:var(--sh);touch-action:none}
+.garea canvas{position:absolute;inset:0;touch-action:none}
+.bub{position:absolute;bottom:-100px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 12%,rgba(255,255,255,.2) 14%),radial-gradient(circle,rgba(255,200,225,.55),rgba(190,170,240,.55));border:2px solid rgba(255,255,255,.9);animation:rise linear forwards;display:flex;align-items:center;justify-content:center;font-size:26px;transition:.18s}
+.bub.pop{scale:1.7;opacity:0;animation-play-state:paused}
+@keyframes rise{to{transform:translateY(-115vh)}}
+.ov{position:absolute;inset:0;background:rgba(255,246,239,.88);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:3}
+.ov .big{font-size:60px}
+.modal{position:absolute;inset:0;background:rgba(90,69,112,.4);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20;animation:fade .2s}
+.modal .card{width:100%;margin:0}
+@keyframes fade{from{opacity:0}}
+input{width:100%;font:inherit;font-weight:700;font-size:17px;padding:12px 14px;border-radius:16px;border:2px solid var(--lav);background:#fff;color:var(--ink);outline:0;user-select:text;-webkit-user-select:text;margin:8px 0}
+input:focus{border-color:var(--pink2)}
+.ob-w{text-align:center;padding-top:6vh}
+.ob-w .logo{font-size:72px;animation:float 3s infinite}
+.ob-w h1{font-size:34px;margin:6px 0}
+.pick{display:flex;gap:12px;margin:14px 0}
+.pick div{flex:1;background:var(--card);border-radius:24px;padding:10px;border:3px solid transparent;box-shadow:var(--sh);font-weight:800;transition:.2s}
+.pick div.on{border-color:var(--pink2);transform:scale(1.04)}
+.pick svg{width:100%;height:auto}
+#toast{position:absolute;left:14px;right:14px;top:70px;background:var(--card);border-radius:20px;padding:12px 14px;font-weight:800;font-size:14px;line-height:1.4;box-shadow:0 10px 30px rgba(169,139,214,.4);transform:translateY(-140px);transition:transform .4s cubic-bezier(.3,1.4,.5,1);z-index:30;text-align:center;pointer-events:none}
+#toast.on{transform:none}
+#toast small{display:block;margin-top:4px;font-weight:600;color:var(--soft)}
+.muted{color:var(--soft);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div id="top"></div><div id="view"></div><nav id="nav"></nav><div id="toast"></div></div>
+<script>
+const $=s=>document.querySelector(s),rnd=a=>a[Math.floor(Math.random()*a.length)],cl=v=>Math.max(0,Math.min(100,v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='littleComfort_v1';
+const def=()=>({pet:null,hunger:30,mood:70,energy:80,love:20,xp:0,level:1,coins:20,inv:[],eq:{acc:null,toy:null,decor:[]},tasks:{d:'',p:{},c:{}},seen:[],cur:-1,best:{},care:{},sound:true,last:Date.now()});
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s?Object.assign(def(),s):def()}catch(e){return def()}}
+function save(){st.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+let st=load(),tab='home',lastTab='',ob={step:0,type:'cat'},careLast=null,gk='';
+const today=()=>new Date().toLocaleDateString('sv');
+
+const NOTES=["Ты заслуживаешь отдыха.","Сегодня можно никуда не спешить.","Ты всё равно прекрасна, даже если день не задался.","Маленький шаг — тоже шаг.","Ты делаешь всё, что можешь, и этого достаточно.","Выпей водички, солнышко 💧","Твои чувства имеют право на существование.","Ты не обязана быть продуктивной каждую минуту.","Я так рада, что ты здесь.","Сделай глубокий вдох. Вот так. Умница.","Ты важнее любого списка дел.","Сегодня достаточно просто быть.","Ты уже столько пережила и справилась.","Тебя любят — и я тоже.","Мягкий плед и чашка чая — отличный план.","Ошибки — не провал, а опыт.","Ты не должна всем нравиться, чтобы быть ценной.","Улыбнись себе в зеркало, хоть чуть-чуть.","Отдых — тоже работа.","Ты — хороший человек.","Позволь себе маленькую радость сегодня.","Не сравнивай свой путь с чужим.","С каждым днём ты становишься чуточку мудрее.","Тебе можно просить о помощи.","Ты светишься, даже когда не замечаешь.","Пусть сегодня будет мягкий день.","Ты умеешь больше, чем думаешь.","Нежность к себе — это сила.","Не торопи себя: цветы тоже расцветают не за день.","Спасибо, что заботишься обо мне. Ты чудесная!","Ты можешь начать заново в любой момент.","Всё трудное когда-нибудь заканчивается.","Побудь сегодня на своей стороне.","Ты красива не потому, что идеальна, а потому что настоящая.","Съешь что-нибудь вкусное — ты это заслужила 🍓","Говорить «нет» — это нормально.","Твоя доброта согревает больше, чем ты думаешь.","Сегодня достаточно сделать одно маленькое дело.","Звёзды видно только в темноте, а ты — звезда ✨","Обнимаю тебя лапками 🐾","Ты — мой самый любимый человек."];
+
+const CARE={
+pain:{b:'Болит живот',e:'🤕',m:["Тебе правда больно, и это не каприз. Можно замедлиться.","Сейчас важнее всего быть мягкой к себе. Дела подождут.","Боль пройдёт, а ты справляешься лучше, чем думаешь.","Ты не обязана терпеть и быть бодрой. Устройся поудобнее.","Пусть этот день будет про тепло и покой.","Ты молодец, что прислушиваешься к своему телу.","Позаботиться о себе — тоже важное дело.","Я рядом. Давай вместе сделаем этот вечер потеплее."],t:["🔥 Приложи тёплую грелку к низу живота","🍵 Выпей воды или тёплого чая","🧘 Попробуй лёгкую растяжку или позу ребёнка","💊 Если принимаешь обезболивающее, выбери подходящее именно тебе и строго следуй инструкции в упаковке. Не уверена — спроси врача или фармацевта","🩺 Если боль очень сильная, необычная или тревожит тебя — лучше обратиться к врачу"]},
+tired:{b:'Я устала',e:'😴',m:["Усталость — не лень. Телу правда нужен отдых.","Сегодня можно сделать меньше, и это нормально.","Ты уже достаточно сделала. Выдохни.","Отдых — не награда, а твоя потребность.","Позволь себе полежать без чувства вины.","Мир подождёт, пока ты наберёшься сил.","Медленный день — тоже хороший день.","Ты заслуживаешь мягкого пледа и тишины."],t:["🛋️ Устрой короткий отдых или подремли","💧 Выпей воды","🍎 Съешь что-нибудь вкусное и сытное","🚿 Тёплый душ может немного взбодрить","📵 Отложи необязательные дела на потом"]},
+sad:{b:'Мне грустно',e:'🥺',m:["Грустить можно. Твои чувства важны.","Эта волна пройдёт. А пока я посижу рядом.","Не нужно объяснять, почему грустно. Можно просто быть.","Ты не одна, даже если так кажется.","Слёзы — тоже забота о себе.","Ты хорошая и ценная, даже в грустный день.","Бывают дни, когда всё ощущается острее. Это нормально.","Давай немного помолчим вместе, а потом попьём чаю."],t:["🫶 Напиши близкому человеку или подруге","🎧 Включи любимую музыку","💧 Выпей воды и укутайся в плед","🚶 Прогуляйся немного на свежем воздухе","🩺 Если грусть долго не отпускает — поговори со специалистом"]},
+irr:{b:'Я раздражена',e:'😤',m:["Раздражение бывает у каждой. Ты не плохая.","Сделай глубокий вдох. Ты имеешь право на границы.","Сегодня можно меньше общаться и больше молчать.","Ты не обязана быть удобной для всех.","Злость — сигнал, что тебе нужен покой.","Позволь себе паузу. Мир не развалится.","Ты справишься, а я не буду ругать — я твой друг.","Выдохни. Ты в безопасности, а мелочи подождут."],t:["🌬️ Вдох на 4 счёта, выдох на 6 — повтори 5 раз","🚪 Выйди на свежий воздух или в тишину","🧘 Сделай лёгкую растяжку или пройдись","📝 Запиши, что раздражает — станет легче","🙅 Скажи близким: «Мне нужно побыть одной»"]},
+hug:{b:'Мне хочется обнимашек',e:'🤗',m:["Обнимаю тебя крепко-крепко 🤗","Иди сюда, самые тёплые обнимашки только для тебя.","Ты заслуживаешь столько объятий, сколько захочешь.","Спрячься в мягкий плед, я рядом.","Пусть обнимашки согреют тебя изнутри.","Мур-мур, тебя очень любят. Правда.","Обнимашки делают мир чуточку мягче.","Ты не одна. Я обнимаю тебя прямо сейчас."],t:["🧸 Обними мягкую игрушку или питомца","🛌 Укутайся в тёплый плед","🍵 Согрейся тёплым напитком","🤝 Попроси объятий у близкого человека"]}};
+
+const ITEMS=[
+{id:'bow',c:'acc',n:'Бантик',e:'🎀',p:25,pos:'left:60%;top:11%;font-size:40px'},
+{id:'flower',c:'acc',n:'Цветочек',e:'🌸',p:30,pos:'left:20%;top:13%;font-size:38px'},
+{id:'glasses',c:'acc',n:'Очки',e:'🕶️',p:40,pos:'left:36%;top:33%;font-size:56px'},
+{id:'hat',c:'acc',n:'Шляпка',e:'🎩',p:50,pos:'left:37%;top:-4%;font-size:52px'},
+{id:'crown',c:'acc',n:'Корона',e:'👑',p:60,pos:'left:38%;top:1%;font-size:50px'},
+{id:'yarn',c:'toy',n:'Клубочек',e:'🧶',p:25,pos:'right:7%;bottom:8%;font-size:44px'},
+{id:'ball',c:'toy',n:'Мячик',e:'🏐',p:30,pos:'right:7%;bottom:8%;font-size:44px'},
+{id:'duck',c:'toy',n:'Уточка',e:'🦆',p:35,pos:'right:7%;bottom:8%;font-size:44px'},
+{id:'teddy',c:'toy',n:'Мишка',e:'🧸',p:45,pos:'right:7%;bottom:8%;font-size:48px'},
+{id:'plant',c:'decor',n:'Растение',e:'🪴',p:30,pos:'left:5%;bottom:8%;font-size:46px'},
+{id:'tulip',c:'decor',n:'Тюльпаны',e:'🌷',p:35,pos:'left:6%;bottom:36%;font-size:34px'},
+{id:'candle',c:'decor',n:'Свечка',e:'🕯️',p:40,pos:'right:6%;bottom:38%;font-size:36px'},
+{id:'moon',c:'decor',n:'Лунное окошко',e:'🌙',p:45,pos:'left:7%;top:7%;font-size:44px'},
+{id:'stars',c:'decor',n:'Звёздочки',e:'✨',p:35,pos:'right:12%;top:8%;font-size:40px'},
+{id:'rainbow',c:'decor',n:'Радуга',e:'🌈',p:55,pos:'left:38%;top:3%;font-size:54px;opacity:.85'}];
+const T=[{id:'feed',t:'🍓 Покормить питомца',n:1,r:5},{id:'play',t:'⚽ Поиграть 2 раза',n:2,r:6},{id:'hug',t:'💞 Обнять 3 раза',n:3,r:6},{id:'sleep',t:'🌙 Уложить спать',n:1,r:4},{id:'game',t:'🎮 Сыграть в мини-игру',n:1,r:8},{id:'note',t:'💌 Прочитать записку',n:1,r:4},{id:'care',t:'🌷 Отметить самочувствие',n:1,r:5}];
+const MSG={feed:['Ням-ням! Как вкусно!','Спасибо, я наелась!','Вкуснятина! Ты лучшая!'],play:['Ура, играем!','Это было так весело!','Ещё-ещё!'],hug:['Тепло-тепло…','Обнимашки — моё любимое!','Я так тебя люблю!']};
+
+// ---------- звук ----------
+let ac;function beep(f=600,d=.1){if(!st.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+let tt;function toast(m){const t=$('#toast');t.innerHTML=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800)}
+const withNote=m=>m+(Math.random()<.4?'<small>'+rnd(NOTES)+'</small>':'');
+
+// ---------- питомец ----------
+function petSVG(type,face){
+ const cat=type==='cat',f=cat?'#f7cfa6':'#f1d3ad',d=cat?'#e8a97a':'#b98557',ink='#5a4570';
+ const eyes=face==='z'?`<path d="M68 92q12 10 24 0M108 92q12 10 24 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`:`<g class="eyes"><ellipse cx="80" cy="92" rx="7" ry="9" fill="${ink}"/><ellipse cx="120" cy="92" rx="7" ry="9" fill="${ink}"/><circle cx="82.5" cy="88" r="2.6" fill="#fff"/><circle cx="122.5" cy="88" r="2.6" fill="#fff"/></g>`;
+ const mouth=face==='h'?`<path d="M86 116q14 16 28 0" stroke="${ink}" stroke-width="4" fill="${cat?'none':'#ff8fa8'}" stroke-linecap="round"/>`:face==='s'?`<path d="M90 126q10-11 20 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`:`<path d="M90 119q10 8 20 0" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ const tail=cat?`<path d="M148 165q44 -6 30 -52" stroke="${d}" stroke-width="16" fill="none" stroke-linecap="round"/>`:`<path d="M150 160q34 -10 24 -40" stroke="${d}" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+ const earsB=cat?'':`<ellipse cx="46" cy="84" rx="19" ry="36" fill="${d}" transform="rotate(14 46 84)"/><ellipse cx="154" cy="84" rx="19" ry="36" fill="${d}" transform="rotate(-14 154 84)"/>`;
+ const earsF=cat?`<path d="M50 70L54 22L92 48Z" fill="${f}"/><path d="M150 70L146 22L108 48Z" fill="${f}"/><path d="M60 56L62 36L78 48Z" fill="#ffb3cf"/><path d="M140 56L138 36L122 48Z" fill="#ffb3cf"/>`:'';
+ const wh=cat?`<g stroke="${ink}" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M60 112L36 108M60 118L36 122M140 112L164 108M140 118L164 122"/></g>`:'';
+ const spot=cat?'':`<ellipse cx="124" cy="78" rx="18" ry="16" fill="${d}" opacity=".55"/>`;
+ return `<svg viewBox="0 0 200 200">${tail}<ellipse cx="100" cy="155" rx="55" ry="42" fill="${f}"/><ellipse cx="100" cy="162" rx="30" ry="26" fill="#fff" opacity=".5"/><ellipse cx="74" cy="192" rx="17" ry="10" fill="${f}"/><ellipse cx="126" cy="192" rx="17" ry="10" fill="${f}"/>${earsB}<circle cx="100" cy="95" r="56" fill="${f}"/>${spot}${earsF}<circle cx="64" cy="110" r="9" fill="#ff9ec4" opacity=".55"/><circle cx="136" cy="110" r="9" fill="#ff9ec4" opacity=".55"/>${eyes}<ellipse cx="100" cy="107" rx="7" ry="5" fill="${cat?'#ff9ec4':ink}"/>${mouth}${wh}</svg>`}
+const faceOf=()=>st.sleeping?'z':(st.mood<30||st.hunger>75)?'s':st.mood>=60?'h':'n';
+
+function anim(c){const p=$('#pet');if(!p)return;p.classList.remove('idle');void p.offsetWidth;p.classList.add(c);setTimeout(()=>{p.classList.remove(c);p.classList.add('idle')},1200)}
+function fx(e){const s=$('.stage');if(!s)return;for(let i=0;i<5;i++){const x=document.createElement('span');x.className='fx';x.textContent=e;x.style.left=(30+Math.random()*40)+'%';x.style.animationDelay=i*.09+'s';s.appendChild(x);setTimeout(()=>x.remove(),1700)}}
+function clamp(){['hunger','mood','energy','love'].forEach(k=>st[k]=cl(st[k]))}
+const need=()=>40+st.level*10;
+function addXp(n){st.xp+=n;let up=0;while(st.xp>=need()){st.xp-=need();st.level++;st.coins+=10;up=1}if(up)setTimeout(()=>{toast('🎉 Новый уровень '+st.level+'! +10 🪙');beep(880,.25)},1500)}
+function gain(c,x){st.coins+=c;addXp(x)}
+function ensureDay(){if(st.tasks.d!==today())st.tasks={d:today(),p:{},c:{}}}
+function bump(id){ensureDay();const t=T.find(x=>x.id===id);st.tasks.p[id]=Math.min(t.n,(st.tasks.p[id]||0)+1)}
+function claim(id){const t=T.find(x=>x.id===id);st.tasks.c[id]=1;gain(t.r,5);beep(784,.15);save();render();toast('✅ Награда получена: +'+t.r+' 🪙')}
+
+function act(k){
+ if(st.sleeping)return;const n=esc(st.pet.name);let em='💖',a='bounce';
+ if(k==='feed'){if(st.hunger<8){toast(n+': я пока сытая 🍓');return}st.hunger-=35;st.mood+=5;st.love+=2;gain(2,5);em='🍓'}
+ else if(k==='play'){if(st.energy<15){toast(n+' устала… давай лучше поспим 😴');return}st.energy-=15;st.mood+=15;st.hunger+=8;st.love+=3;gain(3,6);em='⚽'}
+ else if(k==='hug'){st.love+=8;st.mood+=10;gain(1,4);em='💞';a='wiggle'}
+ else if(k==='sleep'){if(st.energy>90){toast(n+' совсем не хочет спать ✨');return}st.sleeping=1;render();beep(300,.3);toast('😴 '+n+' засыпает… Zzz');
+  setTimeout(()=>{st.sleeping=0;st.energy+=35;st.hunger+=5;st.mood+=3;clamp();gain(0,4);bump('sleep');save();render();toast(withNote('🌙 '+n+' выспалась и полна сил!'))},3500);return}
+ clamp();bump(k);save();render();anim(a);fx(em);beep(k==='hug'?520:680);
+ toast(withNote(em+' '+n+': '+rnd(MSG[k])))}
+function poke(){if(st.sleeping)return;anim('wiggle');fx('💗');beep(740,.08);toast(esc(st.pet.name)+': '+(st.pet.type==='cat'?'Мяу! 🐱':'Гав! 🐶'))}
+
+// ---------- виды ----------
+const bar=(e,l,v,c)=>`<div class="bar"><span class="l">${e} ${l}</span><i><b style="width:${v}%;background:${c}"></b></i><em>${Math.round(v)}</em></div>`;
+function homeView(){
+ ensureDay();const e=st.eq,p=st.pet;
+ const dec=ITEMS.filter(i=>i.c==='decor'&&e.decor.includes(i.id)).map(i=>`<span class="dec" style="${i.pos}">${i.e}</span>`).join('');
+ const toy=ITEMS.find(i=>i.id===e.toy),acc=ITEMS.find(i=>i.id===e.acc);
+ const tasks=T.map(t=>{const pr=st.tasks.p[t.id]||0,ok=pr>=t.n,cd=st.tasks.c[t.id];return `<div class="task ${cd?'done':''}"><div>${t.t}<br><small>${pr}/${t.n} · награда ${t.r} 🪙</small></div>${cd?'<span style="font-size:22px">✅</span>':ok?`<button class="btn sm" onclick="claim('${t.id}')">Забрать</button>`:'<span class="muted">⏳</span>'}</div>`}).join('');
+ return `<div class="stage">${dec}${toy?`<span class="dec" style="${toy.pos}">${toy.e}</span>`:''}<div class="pet ${st.sleeping?'sleep':'idle'}" id="pet" onclick="poke()">${petSVG(p.type,faceOf())}${acc?`<span class="acc" style="${acc.pos}">${acc.e}</span>`:''}${st.sleeping?'<span class="zzz">💤</span>':''}</div></div>
+ <div class="nm">${esc(p.name)} ${p.type==='cat'?'🐱':'🐶'}</div>
+ <div class="card">${bar('🍓','Голод',st.hunger,'#ffb36b')}${bar('💖','Настроение',st.mood,'#ff8fb8')}${bar('⚡','Энергия',st.energy,'#ffd45e')}${bar('💞','Привязанность',st.love,'#b79aea')}</div>
+ <div class="acts ${st.sleeping?'off':''}"><button onclick="act('feed')"><span>🍓</span>Покормить</button><button onclick="act('play')"><span>⚽</span>Поиграть</button><button onclick="act('hug')"><span>🤗</span>Обнять</button><button onclick="act('sleep')"><span>🌙</span>Спать</button></div>
+ <div class="card"><h3>Задания дня 🌸</h3><p class="muted">Без спешки — выполняй, что хочется. Пропуски не страшны.</p>${tasks}</div><p class="muted" style="text-align:center">Сделано с любовью для Лии 💗</p>`}
+
+function gamesView(){const b=st.best;return `<div class="card"><h2>Мини-игры 🎮</h2><p class="muted">30 секунд радости. За очки — монеты!</p></div>
+<div class="card"><div style="font-size:50px">🧺💗</div><h3>Ловля сердечек</h3><p>Двигай корзинку пальцем и лови сердечки.</p><p class="muted">Рекорд: ${b.hearts||0}</p><button class="btn full" onclick="openGame('hearts')">Играть</button></div>
+<div class="card"><div style="font-size:50px">🫧✨</div><h3>Лопание пузырьков</h3><p>Касайся пузырьков, пока они не улетели.</p><p class="muted">Рекорд: ${b.bubbles||0}</p><button class="btn lav full" onclick="openGame('bubbles')">Играть</button></div>`}
+
+function notesView(){const n=st.cur>=0?NOTES[st.cur]:'Нажми на кнопку — и я достану для тебя записку 💌';
+ const old=[...st.seen].reverse().map(i=>`<div class="old">💌 ${NOTES[i]}</div>`).join('');
+ return `<div class="card"><h2>Сообщения 💌</h2><p class="muted">Собрано записок: ${st.seen.length} из ${NOTES.length}</p></div><div class="note" id="note" key="${st.cur}">${n}</div><button class="btn full" style="margin-bottom:12px" onclick="getNote()">Достать записку 💌</button>${old?`<div class="card"><h3>Мои записки</h3>${old}</div>`:''}`}
+function getNote(){const un=NOTES.map((_,i)=>i).filter(i=>!st.seen.includes(i));const i=un.length&&Math.random()<.8?rnd(un):Math.floor(Math.random()*NOTES.length);st.cur=i;if(!st.seen.includes(i))st.seen.push(i);bump('note');gain(1,2);beep(700,.12);save();render()}
+
+const MOODS=['😊 Хорошее','😐 Обычное','😔 Грустное','😠 Раздражённое'],ENS=['⚡ Много','🙂 Средняя','🪫 Мало'],PAINS=['🌿 Нет','🌼 Слабая','🌧️ Средняя','⛈️ Сильная'];
+function advice(c){
+ const ks=[];if(c.m===2)ks.push('sad');if(c.m===3)ks.push('irr');if(c.e===2)ks.push('tired');if(c.p>=1)ks.push('pain');
+ const h=[...today()].reduce((a,x)=>a+x.charCodeAt(0),0);
+ if(!ks.length){const any=c.m!==undefined||c.e!==undefined||c.p!==undefined;
+  return `<div class="card"><h3>Советы для тебя 💗</h3><p>${any?'Рада, что ты в порядке! Сохрани этот ресурс: выпей воды, потянись и порадуй себя чем-нибудь вкусным 🍓':'Отметь, как ты себя чувствуешь, — и здесь появятся советы именно для тебя 🌷'}</p></div>`}
+ return ks.map((k,j)=>{const d=CARE[k];let t=d.t.map(x=>`<li>${x}</li>`).join('');
+  if(k==='pain'&&c.p===3)t=`<li>⛈️ Боль сильная — не терпи в одиночку. Если она необычная, не проходит или пугает, обратись к врачу.</li>`+t;
+  return `<div class="card" style="border:2px solid var(--pink2)"><h3>${d.e} ${d.b}</h3><p style="font-weight:800">${d.m[(h+j)%d.m.length]}</p><ul class="tips">${t}</ul></div>`}).join('')}
+function careView(){const c=st.care[today()]||{};
+ const ch=(k,arr)=>arr.map((x,i)=>`<button class="chip ${c[k]===i?'on':''}" onclick="setCare('${k}',${i})">${x}</button>`).join('');
+ let res='';if(careLast){const d=CARE[careLast.k];res=`<div class="card" style="border:2px solid var(--pink2)"><h3>${d.e} ${d.b}</h3><p style="font-size:17px;font-weight:800">${d.m[careLast.i]}</p><ul class="tips">${d.t.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
+ return `<div class="card"><h2>Забота о себе 🌷</h2><p>Если сейчас месячные или просто тяжёлый день — ты не одна. Выбери, что чувствуешь.</p></div>
+ <div class="cbtns">${Object.keys(CARE).map((k,i)=>`<button class="btn ${i%2?'lav':''}" onclick="careBtn('${k}')">${CARE[k].e} ${CARE[k].b}</button>`).join('')}</div>${res}
+ <div class="card"><h3>Как ты сегодня? <span class="muted">(по желанию)</span></h3><p class="muted">Настроение</p><div class="chips">${ch('m',MOODS)}</div><p class="muted">Энергия</p><div class="chips">${ch('e',ENS)}</div><p class="muted">Боль</p><div class="chips">${ch('p',PAINS)}</div></div>${advice(c)}
+ <p class="muted" style="text-align:center;padding:0 10px">Это не медицинская рекомендация и не диагноз. При сильной или необычной боли, а также при плохом самочувствии обратись к врачу.</p>`}
+function careBtn(k){const d=CARE[k];let i=Math.floor(Math.random()*d.m.length);if(careLast&&careLast.k===k&&i===careLast.i)i=(i+1)%d.m.length;careLast={k,i};bump('care');st.mood=cl(st.mood+3);st.love=cl(st.love+2);save();beep(560,.15);render();setTimeout(()=>{const v=$('#view');v.scrollTo({top:130,behavior:'smooth'})},50)}
+function setCare(k,i){const d=today();st.care[d]=st.care[d]||{};st.care[d][k]=st.care[d][k]===i?undefined:i;bump('care');save();render()}
+
+function shopView(){
+ const own=ITEMS.filter(i=>st.inv.includes(i.id));
+ const sec=(c,t)=>`<h3 style="margin:14px 4px 8px">${t}</h3><div class="grid2">${ITEMS.filter(i=>i.c===c).map(i=>{const has=st.inv.includes(i.id),on=st.eq[i.c]===i.id||(i.c==='decor'&&st.eq.decor.includes(i.id));return `<div class="item"><div class="e">${i.e}</div><b>${i.n}</b>${has?`<button class="btn sm ${on?'ghost':'lav'}" onclick="equip('${i.id}')">${on?'Снять':'Надеть'}</button>`:`<button class="btn sm" onclick="buy('${i.id}')">${i.p} 🪙 Купить</button>`}</div>`}).join('')}</div>`;
+ return `<div class="card"><h2>Магазин 🛍️</h2><p class="muted">У тебя ${st.coins} 🪙</p><h3>Мой инвентарь</h3><div style="font-size:30px;letter-spacing:4px">${own.length?own.map(i=>i.e).join(' '):'<span class="muted" style="font-size:14px;letter-spacing:0">Пока пусто — загляни на полки ниже</span>'}</div></div>${sec('acc','Аксессуары 🎀')}${sec('toy','Игрушки 🧸')}${sec('decor','Декор 🪴')}`}
+function buy(id){const i=ITEMS.find(x=>x.id===id);if(st.coins<i.p){toast('Пока не хватает монет 🪙 Поиграй в мини-игры!');return}st.coins-=i.p;st.inv.push(id);beep(880,.2);equipSet(i);save();render();toast('🎁 Куплено: '+i.n+'!')}
+function equipSet(i){if(i.c==='decor'){if(!st.eq.decor.includes(i.id))st.eq.decor.push(i.id)}else st.eq[i.c]=i.id}
+function equip(id){const i=ITEMS.find(x=>x.id===id);if(i.c==='decor'){const a=st.eq.decor,k=a.indexOf(id);k>=0?a.splice(k,1):a.push(id)}else st.eq[i.c]=st.eq[i.c]===id?null:id;beep(600,.08);save();render()}
+
+// ---------- мини-игры ----------
+let G=null,stopFn=null,tmr=null;
+function cleanupGame(){clearInterval(tmr);if(stopFn)stopFn();stopFn=null;G=null}
+const CFG={
+hearts:{t:'Ловля сердечек',e:'🧺',d:'Двигай корзинку пальцем и лови сердечки 💗. Золотые 💛 дают 3 очка!',run(a){
+ const cv=document.createElement('canvas');cv.width=a.clientWidth;cv.height=a.clientHeight;a.prepend(cv);
+ const x=cv.getContext('2d'),w=cv.width,h=cv.height;let bx=w/2,hs=[],acc=0,last=performance.now(),raf;
+ const mv=e=>{bx=Math.max(30,Math.min(w-30,e.clientX-cv.getBoundingClientRect().left))};cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);
+ function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;acc+=dt;if(acc>.5){acc=0;hs.push({x:24+Math.random()*(w-48),y:-20,v:120+Math.random()*110,g:Math.random()<.12})}
+  x.clearRect(0,0,w,h);x.textAlign='center';x.font='34px serif';
+  for(const o of hs){o.y+=o.v*dt;x.fillText(o.g?'💛':'💗',o.x,o.y);if(!o.d&&o.y>h-72&&o.y<h-24&&Math.abs(o.x-bx)<46){o.d=1;G.score+=o.g?3:1;beep(o.g?880:660,.08);hud()}}
+  hs=hs.filter(o=>!o.d&&o.y<h+30);x.font='54px serif';x.fillText('🧺',bx,h-22);raf=requestAnimationFrame(loop)}
+ raf=requestAnimationFrame(loop);return()=>cancelAnimationFrame(raf)}},
+bubbles:{t:'Лопание пузырьков',e:'🫧',d:'Касайся пузырьков, пока они не улетели. ✨ — тройные очки!',run(a){
+ const iv=setInterval(()=>{const b=document.createElement('div'),s=48+Math.random()*40,sp=Math.random()<.1;b.className='bub';
+  b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*(a.clientWidth-s)}px;animation-duration:${3.5+Math.random()*2.5}s`;if(sp)b.textContent='✨';
+  b.onpointerdown=e=>{e.preventDefault();if(b.dead)return;b.dead=1;G.score+=sp?3:1;beep(sp?900:520+Math.random()*250,.07);hud();b.classList.add('pop');setTimeout(()=>b.remove(),200)};
+  b.onanimationend=()=>b.remove();a.appendChild(b)},450);return()=>clearInterval(iv)}}};
+function openGame(k){cleanupGame();gk=k;tab='game';render()}
+function hud(){if(!G)return;$('#gs').textContent='⭐ '+G.score;$('#gt').textContent='⏱ '+G.time}
+function gameView(){setTimeout(()=>showOv(),0);return `<div class="ghud"><button class="btn sm ghost" onclick="go('games')">← Назад</button><b id="gs">⭐ 0</b><b id="gt">⏱ 30</b></div><div class="garea" id="garea"></div>`}
+function showOv(res){const a=$('#garea');if(!a)return;const c=CFG[gk],o=document.createElement('div');o.className='ov';
+ o.innerHTML=res?`<div><div class="big">🎉</div><h2>Время вышло!</h2><p>Счёт: <b>${res.score}</b><br>Награда: +${res.coins} 🪙${res.rec?'<br>Новый рекорд! 🏆':''}</p><button class="btn" id="go">Играть ещё</button></div>`:`<div><div class="big">${c.e}</div><h2>${c.t}</h2><p>${c.d}</p><button class="btn" id="go">Начать</button></div>`;
+ a.appendChild(o);o.querySelector('#go').onclick=()=>{o.remove();begin()}}
+function begin(){const a=$('#garea');G={score:0,time:30};hud();stopFn=CFG[gk].run(a);tmr=setInterval(()=>{G.time--;hud();if(G.time<=0)endGame()},1000)}
+function endGame(){clearInterval(tmr);if(stopFn)stopFn();stopFn=null;const score=G.score,coins=Math.round(score/2)+3,rec=score>(st.best[gk]||0);
+ if(rec)st.best[gk]=score;st.coins+=coins;addXp(10);bump('game');st.mood=cl(st.mood+8);save();hdr();G=null;
+ const a=$('#garea');a.querySelectorAll('canvas,.bub').forEach(e=>e.remove());beep(988,.3);showOv({score,coins,rec})}
+
+// ---------- старт ----------
+function obView(){
+ if(ob.step===0)return `<div class="ob-w"><div class="logo">🌸</div><h1>Little Comfort</h1><p style="font-size:17px;padding:0 10px">Маленький уютный мир, где тебя ждёт пушистый друг. Здесь никто не торопит и не осуждает.</p><div style="margin:26px 0;font-size:40px">🐱 💗 🐶</div><button class="btn full" onclick="ob.step=1;render()">Познакомиться</button><p class="muted" style="margin-top:22px">Сделано с любовью для Лии 💗</p></div>`;
+ return `<div class="ob-w" style="padding-top:2vh"><h2>Выбери друга</h2><div class="pick"><div class="${ob.type==='cat'?'on':''}" onclick="ob.type='cat';obRef()">${petSVG('cat','h')}🐱 Кот</div><div class="${ob.type==='dog'?'on':''}" onclick="ob.type='dog';obRef()">${petSVG('dog','h')}🐶 Пёс</div></div><p>Как его зовут?</p><input id="pn" maxlength="14" placeholder="Например, Пряник" value="${esc(ob.name||'')}" oninput="ob.name=this.value"><button class="btn full" onclick="createPet()">Начать вместе 💕</button></div>`}
+function obRef(){const n=$('#pn');if(n)ob.name=n.value;render()}
+function createPet(){const n=(ob.name||'').trim()||(ob.type==='cat'?'Пряник':'Бублик');st=def();st.pet={type:ob.type,name:n.slice(0,14)};save();tab='home';render();toast(withNote('💕 Привет! Меня зовут '+esc(n)+'!'))}
+
+function settings(){const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<div class="card"><h2>Настройки ⚙️</h2><p class="muted">Имя питомца</p><input id="sn" maxlength="14" value="${esc(st.pet.name)}"><button class="btn full" id="s1">Сохранить имя</button><p></p><button class="btn lav full" id="s2">Звук: ${st.sound?'включён 🔊':'выключен 🔇'}</button><p></p><button class="btn ghost full" id="s3">Сбросить прогресс</button><p></p><button class="btn ghost full" id="s4">Закрыть</button><p class="muted" style="text-align:center;margin-top:12px">Сделано с любовью для Лии 💗</p></div>`;
+ $('#app').appendChild(m);
+ m.querySelector('#s1').onclick=()=>{const v=m.querySelector('#sn').value.trim();if(v){st.pet.name=v.slice(0,14);save();render();toast('Имя сохранено 💕')}m.remove()};
+ m.querySelector('#s2').onclick=()=>{st.sound=!st.sound;save();m.remove();settings();beep()};
+ m.querySelector('#s4').onclick=()=>m.remove();
+ m.querySelector('#s3').onclick=()=>{m.innerHTML=`<div class="card"><h2>Точно сбросить? 🥺</h2><p>Питомец, монеты, вещи и записки исчезнут навсегда.</p><button class="btn lav full" id="n">Оставить всё</button><p></p><button class="btn ghost full" id="y">Да, сбросить</button></div>`;
+  m.querySelector('#n').onclick=()=>m.remove();
+  m.querySelector('#y').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}cleanupGame();st=def();ob={step:0,type:'cat'};careLast=null;tab='home';m.remove();render()}}}
+
+const TABS=[['home','🏠','Главная'],['games','🎮','Игры'],['notes','💌','Сообщения'],['care','🌷','Забота о себе'],['shop','🛍️','Магазин']];
+function go(t){cleanupGame();tab=t;render();$('#view').scrollTop=0}
+function hdr(){$('#top').innerHTML=`<div class="pill">⭐ Ур. ${st.level}<span class="xp"><b style="width:${Math.min(100,st.xp/need()*100)}%"></b></span></div><div class="pill">🪙 ${st.coins}</div><button class="gear" onclick="settings()" aria-label="Настройки">⚙️</button>`}
+function render(){
+ if(tab!=='game')cleanupGame();
+ const v=$('#view'),sc=v.scrollTop,same=lastTab===tab;lastTab=tab;
+ $('#app').classList.toggle('ob',!st.pet);
+ if(!st.pet){v.innerHTML=obView();return}
+ hdr();
+ $('#nav').innerHTML=TABS.map(t=>`<button class="${(tab===t[0]||(tab==='game'&&t[0]==='games'))?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ v.innerHTML=({home:homeView,games:gamesView,notes:notesView,care:careView,shop:shopView,game:gameView})[tab]();
+ if(same)v.scrollTop=sc}
+
+// ---------- запуск ----------
+(function init(){
+ if(st.pet){const m=Math.min(600,(Date.now()-st.last)/60000);
+  if(m>1){st.hunger=cl(Math.min(85,st.hunger+m*.06));st.mood=Math.min(st.mood,Math.max(40,st.mood-m*.05))}
+  st.sleeping=0;render();setTimeout(()=>toast(withNote('💕 '+esc(st.pet.name)+' рада тебя видеть!')+'<small>'+rnd(NOTES)+'</small>'),400)}
+ else render();
+ setInterval(()=>{if(!st.pet||st.sleeping)return;st.hunger=cl(Math.min(85,st.hunger+1));st.mood=Math.min(st.mood,Math.max(35,st.mood-.5));save();if(tab==='home')render()},60000);
+})();
+</script>
+</body>
+</html>
